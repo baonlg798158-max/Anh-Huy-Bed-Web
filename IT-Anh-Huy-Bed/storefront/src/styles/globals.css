@@ -1,0 +1,366 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+html,
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tùy chọn tăng cỡ chữ dễ đọc cho khách lớn tuổi (nút A / A+ / A++ trên Top Bar) */
+html[data-fs="m"] {
+  font-size: 17.5px;
+}
+html[data-fs="l"] {
+  font-size: 19px;
+}
+
+.font-editorial {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.024em;
+}
+
+.font-brand-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+}
+
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--brand-gold);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 220ms var(--ease-out-expo);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--brand-gold);
+  box-shadow: 0 0 0 4px rgba(184, 138, 60, 0.22);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Motion Choreography (GPU transform & opacity only)
+   ============================================================================ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scalePop {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes heroProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 520ms var(--ease-out-expo) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 240ms ease-out both;
+}
+
+.animate-drawer-right {
+  animation: slideInRight 340ms var(--ease-out-expo) both;
+}
+
+.animate-drawer-left {
+  animation: slideInLeft 340ms var(--ease-out-expo) both;
+}
+
+.animate-scale-pop {
+  animation: scalePop 260ms var(--ease-out-expo) both;
+}
+
+.animate-badge-pop {
+  animation: badgePop 360ms var(--ease-spring);
+}
+
+.hotspot-ring::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid var(--brand-gold-light);
+  animation: hotspotPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-muted) 25%,
+    #fbf9f5 50%,
+    var(--bg-surface-muted) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+/* Scroll Reveal state driven by MotionPrimitives.tsx */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 560ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
+}
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hide native scrollbar for horizontal pill strips while keeping swipe smooth */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================================================
+   Core Reusable UI Buttons & Surfaces
+   ============================================================================ */
+
+@layer components {
+  .btn-cta {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-cta);
+    color: var(--brand-on-cta);
+    padding: 0 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    box-shadow: var(--shadow-cta);
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      transform 160ms var(--ease-out-expo),
+      box-shadow var(--transition-fast);
+  }
+  .btn-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.18) 50%,
+      transparent 80%
+    );
+    transform: translateX(-120%);
+    transition: transform 580ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .btn-cta:hover:not(:disabled)::after {
+    transform: translateX(120%);
+  }
+  .btn-cta:hover:not(:disabled) {
+    background-color: var(--brand-cta-hover);
+    transform: translate3d(0, -1.5px, 0);
+  }
+  .btn-cta:active:not(:disabled) {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+
+  .btn-cta-warm {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--brand-cta-warm);
+    color: #ffffff;
+    padding: 0 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color var(--transition-fast),
+      transform 140ms var(--ease-out-expo);
+  }
+  .btn-cta-warm:hover:not(:disabled) {
+    background-color: var(--brand-cta-warm-hover);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-line {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    padding: 0 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color var(--transition-fast),
+      background-color var(--transition-fast),
+      color var(--transition-fast),
+      transform 140ms var(--ease-out-expo);
+  }
+  .btn-line:hover:not(:disabled) {
+    border-color: var(--brand-primary);
+    background-color: var(--bg-surface-muted);
+  }
+
+  .edena-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--transition-smooth),
+      box-shadow var(--transition-smooth),
+      border-color var(--transition-fast);
+  }
+  .edena-card:hover {
+    transform: translate3d(0, -4px, 0);
+    border-color: var(--brand-gold-light);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .card-sheen {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 70%
+    );
+    transform: translateX(-130%);
+    transition: transform 720ms var(--ease-out-expo);
+    pointer-events: none;
+  }
+  .group:hover .card-sheen::after {
+    transform: translateX(130%);
+  }
+}
+
+/* Native <dialog> backdrop polish */
+dialog.look-dialog::backdrop,
+dialog.modal-backdrop::backdrop {
+  background: rgba(13, 23, 38, 0.58);
+  backdrop-filter: blur(4px);
+}

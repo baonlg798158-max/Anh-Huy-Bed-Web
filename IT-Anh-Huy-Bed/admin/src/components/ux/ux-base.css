@@ -1,0 +1,61 @@
+/* Lucian UX/UI Prompt base · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/
+   Biến --ux-* được gán vào màu của trang quản trị, chỉ có hiệu lực bên trong .ux */
+.ux {
+  --ux-surface: var(--bg-surface);
+  --ux-surface-2: var(--bg-page);
+  --ux-surface-3: #e7ecf1;
+  --ux-ink: var(--text-primary);
+  --ux-ink-2: var(--text-secondary);
+  --ux-ink-3: #7b8794;
+  --ux-line: rgba(17, 24, 39, 0.09);
+  --ux-line-2: rgba(17, 24, 39, 0.18);
+  --ux-accent: var(--brand-primary);
+  --ux-accent-soft: rgba(20, 83, 116, 0.14);
+  --ux-accent-ink: #ffffff;
+  --ux-mint: #15803d;
+  --ux-warn: #b45309;
+  --ux-danger: var(--status-danger, #b91c1c);
+  --ux-shadow: rgba(15, 28, 38, 0.14);
+  --ux-shadow-strong: rgba(15, 28, 38, 0.3);
+  --ux-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ux-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  color: var(--ux-ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+.ux,
+.ux *,
+.ux *::before,
+.ux *::after {
+  box-sizing: border-box;
+}
+:where(.ux) :is(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+:where(.ux) button {
+  cursor: pointer;
+}
+.ux :focus-visible {
+  outline: 2px solid var(--ux-accent);
+  outline-offset: 3px;
+}
+.ux-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux,
+  .ux *,
+  .ux *::before,
+  .ux *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

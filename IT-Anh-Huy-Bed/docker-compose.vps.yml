@@ -1,0 +1,68 @@
+# Phương án "1 VPS": chạy THÊM website (storefront) và trang quản trị (admin) ngay trên VPS,
+# thay cho Vercel. Dùng chung với docker-compose.prod.yml:
+#   docker compose -f docker-compose.prod.yml -f docker-compose.vps.yml --env-file .env up -d --build
+# Hướng dẫn: docs/deploy/HUONG-DAN-VPS-1-MAY.md
+# Chỉ Caddy mở cổng 80/443. Storefront/admin chỉ nằm trong mạng nội bộ "web".
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  caddy:
+    environment:
+      API_DOMAIN: ${API_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+      STOREFRONT_DOMAIN: ${STOREFRONT_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL}
+    volumes:
+      # Thay Caddyfile chỉ-API bằng bản có cả website + admin
+      - ./infra/caddy/Caddyfile.vps:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - backend
+      - storefront
+      - admin
+
+  storefront:
+    build:
+      context: ./storefront
+      args:
+        NEXT_PUBLIC_API_URL: https://${API_DOMAIN}/api/v1
+        NEXT_PUBLIC_SITE_URL: https://${STOREFRONT_DOMAIN}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      # Phía máy chủ (SSR) gọi thẳng backend trong mạng nội bộ, không vòng ra Internet
+      API_INTERNAL_URL: http://backend:8080/api/v1
+      TZ: Asia/Ho_Chi_Minh
+    networks: [web]
+    depends_on:
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    logging: *default-logging
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        NEXT_PUBLIC_API_URL: https://${API_DOMAIN}/api/v1
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3001"
+      API_INTERNAL_URL: http://backend:8080/api/v1
+      TZ: Asia/Ho_Chi_Minh
+    networks: [web]
+    depends_on:
+      - backend
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+    logging: *default-logging

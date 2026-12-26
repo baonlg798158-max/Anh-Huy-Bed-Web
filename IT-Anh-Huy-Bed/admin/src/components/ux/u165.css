@@ -1,0 +1,18 @@
+/* Lucian UX/UI Prompt #165 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#165 */
+.u165 { width: 100%; max-width: 390px; margin-inline: auto; padding: 16px; position: relative; font-size: 13px; line-height: 1.45; background: transparent; border-radius: 0; min-height: 0; box-shadow: none; }
+.u165 button { border: 0; background: transparent; padding: 8px 12px; border-radius: 10px; min-height: 44px; font-size: 12px; transition: background 0.2s, transform 0.3s var(--ux-ease); }
+.u165 button[aria-pressed="true"] { background: var(--ux-accent-soft); }
+.u165 button:active { transform: scale(0.97); }
+.u165 small { color: var(--ux-ink-2); font-size: 12px; }
+.u165 .status { margin-top: 10px; color: var(--ux-ink-2); font-size: 12px; line-height: 1.5; text-align: center; background: transparent; border: 0; padding: 0; min-height: 0; height: auto; }
+.u165 .status b { color: var(--ux-ink); }
+.u165 .controls { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 0; }
+.u165 svg { display: block; width: 100%; overflow: visible; }
+.u165 svg text { font-family: inherit; fill: var(--ux-ink-2); font-size: 11px; }
+.u165 .gridline { stroke: var(--ux-line-2); fill: none; }
+.u165 .forecast { height: 200px; }
+.u165 .forecast .band { fill: var(--ux-accent-soft); stroke: var(--ux-accent); stroke-width: 0.7; }
+.u165 .forecast .past { fill: none; stroke: var(--ux-ink); stroke-width: 2.5; }
+.u165 .forecast .future { fill: none; stroke: var(--ux-accent); stroke-width: 2.5; stroke-dasharray: 5 5; }
+.u165 .empty { padding: 40px 0; text-align: center; color: var(--ux-ink-2); }
+.u165 .controls + .controls { margin-top: 2px; }

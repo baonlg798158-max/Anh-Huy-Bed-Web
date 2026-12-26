@@ -1,0 +1,296 @@
+openapi: 3.1.0
+info:
+  title: Ánh Huy Bed Independent Commerce & OMS API
+  version: 1.1.0
+  description: >
+    Hợp đồng API phiên bản hóa cho hệ thống độc lập gồm Storefront (:3000),
+    Admin OMS/ERP (:3001) và Backend API (:8080) — phủ đủ Weeks 1–4.
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local Development
+  - url: https://api.suckhoegiacngu-anhhuy.com/api/v1
+    description: Production
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+tags:
+  - name: System
+  - name: Public Catalog
+  - name: Auth Admin
+  - name: Auth Customer
+  - name: Customer Account (/me)
+  - name: Public Order Lookup
+  - name: Admin Catalog
+  - name: Admin Inventory
+  - name: Admin Orders & Fulfillment
+  - name: Admin Customers & Groups
+  - name: Admin Audit
+  - name: Webhooks
+
+paths:
+  /health:
+    get:
+      tags: [System]
+      summary: Health check dịch vụ
+      responses:
+        "200": { description: Service healthy }
+
+  /categories:
+    get:
+      tags: [Public Catalog]
+      summary: Danh sách danh mục đang công khai
+      responses:
+        "200": { description: OK }
+
+  /products:
+    get:
+      tags: [Public Catalog]
+      summary: Tìm kiếm & lọc danh sách sản phẩm công khai (chỉ status=ACTIVE, không lộ giá vốn)
+      parameters:
+        - { name: q, in: query, schema: { type: string } }
+        - { name: category, in: query, schema: { type: string } }
+        - { name: size, in: query, schema: { type: string } }
+        - { name: minPrice, in: query, schema: { type: integer } }
+        - { name: maxPrice, in: query, schema: { type: integer } }
+        - { name: inStock, in: query, schema: { type: boolean } }
+        - { name: sort, in: query, schema: { type: string, enum: [newest, price_asc, price_desc] } }
+        - { name: page, in: query, schema: { type: integer, default: 0 } }
+        - { name: sizePage, in: query, schema: { type: integer, default: 12 } }
+      responses:
+        "200": { description: Paginated public product summaries }
+
+  /products/{slug}:
+    get:
+      tags: [Public Catalog]
+      summary: Chi tiết sản phẩm công khai kèm biến thể SKU, ảnh và trạng thái còn hàng
+      parameters:
+        - { name: slug, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Product detail }
+        "404": { description: Product not found or not published }
+
+  /orders/lookup:
+    get:
+      tags: [Public Order Lookup]
+      summary: Tra cứu đơn hàng công khai (bắt buộc khớp đồng thời Mã đơn + SĐT)
+      parameters:
+        - { name: orderCode, in: query, required: true, schema: { type: string } }
+        - { name: phone, in: query, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Masked order summary and shipment status }
+        "404": { description: Order not found }
+
+  /auth/admin/login:
+    post:
+      tags: [Auth Admin]
+      summary: Đăng nhập Admin/Staff (BCrypt + lockout 5 lần, trả Access JWT + Refresh cookie HttpOnly)
+      responses:
+        "200": { description: Authenticated }
+        "401": { description: Invalid credentials }
+        "423": { description: Account temporarily locked }
+
+  /auth/admin/refresh:
+    post:
+      tags: [Auth Admin]
+      summary: Cấp lại Access JWT từ Refresh cookie HttpOnly
+      responses:
+        "200": { description: Refreshed }
+        "401": { description: Invalid or expired refresh token }
+
+  /auth/admin/logout:
+    post:
+      tags: [Auth Admin]
+      summary: Thu hồi refresh token và xóa cookie
+      responses:
+        "200": { description: Logged out }
+
+  /auth/admin/me:
+    get:
+      tags: [Auth Admin]
+      security: [{ bearerAuth: [] }]
+      summary: Thông tin nhân viên hiện tại kèm roles, permissions, branchIds
+      responses:
+        "200": { description: Staff profile }
+
+  /auth/customers/register:
+    post:
+      tags: [Auth Customer]
+      summary: Đăng ký tài khoản khách hàng (kiểm tra trùng email/SĐT -> 409)
+      responses:
+        "201": { description: Registered }
+        "409": { description: Duplicate email or phone }
+
+  /auth/customers/login:
+    post:
+      tags: [Auth Customer]
+      summary: Đăng nhập khách hàng
+      responses:
+        "200": { description: Authenticated }
+        "401": { description: Invalid credentials }
+
+  /me/profile:
+    get:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Xem hồ sơ chính chủ khách hàng
+      responses:
+        "200": { description: OK }
+    put:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Cập nhật hồ sơ chính chủ khách hàng
+      responses:
+        "200": { description: Updated }
+
+  /me/addresses:
+    get:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách địa chỉ giao hàng của chính khách hàng
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Thêm địa chỉ giao hàng mới
+      responses:
+        "201": { description: Created }
+
+  /me/orders:
+    get:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Lịch sử đơn hàng của chính khách hàng (owner-scoped)
+      responses:
+        "200": { description: Paginated orders }
+
+  /me/orders/{orderCode}:
+    get:
+      tags: [Customer Account (/me)]
+      security: [{ bearerAuth: [] }]
+      summary: Chi tiết đơn hàng của chính khách hàng (trả 404 nếu thuộc khách khác)
+      parameters:
+        - { name: orderCode, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Order detail }
+        "404": { description: Not found }
+
+  /admin/categories:
+    get:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách danh mục (CATALOG_READ)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Tạo danh mục mới (CATALOG_WRITE + AuditLog)
+      responses: { "201": { description: Created }, "409": { description: Duplicate slug } }
+
+  /admin/products:
+    get:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách sản phẩm quản trị kèm lọc trạng thái/danh mục/tìm kiếm
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Tạo sản phẩm mới (CATALOG_WRITE + AuditLog)
+      responses: { "201": { description: Created }, "409": { description: Duplicate slug/SKU } }
+
+  /admin/products/{id}:
+    get:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Chi tiết sản phẩm quản trị (gồm biến thể, giá vốn, ảnh)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: OK } }
+    put:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Cập nhật sản phẩm (CATALOG_WRITE + AuditLog)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: Updated } }
+    delete:
+      tags: [Admin Catalog]
+      security: [{ bearerAuth: [] }]
+      summary: Xóa/lưu trữ sản phẩm (CATALOG_WRITE + AuditLog)
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: Deleted } }
+
+  /admin/inventory/balances:
+    get:
+      tags: [Admin Inventory]
+      security: [{ bearerAuth: [] }]
+      summary: Đọc số dư tồn theo chi nhánh/kho/SKU (INVENTORY_READ)
+      responses: { "200": { description: OK } }
+
+  /admin/inventory/movements:
+    get:
+      tags: [Admin Inventory]
+      security: [{ bearerAuth: [] }]
+      summary: Lịch sử biến động tồn kho (INVENTORY_READ)
+      responses: { "200": { description: OK } }
+    post:
+      tags: [Admin Inventory]
+      security: [{ bearerAuth: [] }]
+      summary: Ghi nhận nhập/xuất/điều chỉnh tồn kho chống tồn âm (INVENTORY_WRITE + AuditLog)
+      responses: { "201": { description: Movement recorded }, "400": { description: Negative stock rejected } }
+
+  /admin/orders:
+    get:
+      tags: [Admin Orders & Fulfillment]
+      security: [{ bearerAuth: [] }]
+      summary: Đọc danh sách đơn hàng theo ngày, trạng thái đơn/thanh toán/giao vận (ORDER_READ)
+      responses: { "200": { description: OK } }
+
+  /admin/orders/{id}:
+    get:
+      tags: [Admin Orders & Fulfillment]
+      security: [{ bearerAuth: [] }]
+      summary: Chi tiết đơn hàng đầy đủ kèm dòng đơn, thanh toán và fulfillment
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: OK } }
+
+  /admin/orders/{orderId}/fulfillments:
+    post:
+      tags: [Admin Orders & Fulfillment]
+      security: [{ bearerAuth: [] }]
+      summary: Tạo phiếu soạn hàng / đóng gói (FULFILLMENT_WRITE + AuditLog)
+      parameters: [{ name: orderId, in: path, required: true, schema: { type: integer } }]
+      responses: { "201": { description: Fulfillment created } }
+
+  /admin/customers:
+    get:
+      tags: [Admin Customers & Groups]
+      security: [{ bearerAuth: [] }]
+      summary: Danh sách khách hàng theo từ khóa/nhóm (CUSTOMER_READ)
+      responses: { "200": { description: OK } }
+
+  /admin/customers/{id}:
+    get:
+      tags: [Admin Customers & Groups]
+      security: [{ bearerAuth: [] }]
+      summary: Chi tiết hồ sơ khách hàng, địa chỉ, nhóm và lịch sử mua hàng
+      parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+      responses: { "200": { description: OK } }
+
+  /admin/audit-logs:
+    get:
+      tags: [Admin Audit]
+      security: [{ bearerAuth: [] }]
+      summary: Nhật ký thao tác quản trị (AUDIT_READ)
+      responses: { "200": { description: OK } }
+
+  /webhooks/carriers/{provider}:
+    post:
+      tags: [Webhooks]
+      summary: Nhận webhook cập nhật trạng thái vận đơn (xác thực chữ ký + idempotency inbox)
+      parameters: [{ name: provider, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Processed or deduplicated } }

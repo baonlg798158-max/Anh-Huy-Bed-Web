@@ -1,0 +1,46 @@
+# Env & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Java / Maven
+backend/target/
+*.jar
+*.war
+*.log
+
+# Node / Next.js
+node_modules/
+storefront/.next/
+storefront/out/
+admin/.next/
+admin/out/
+npm-debug.log*
+.pnpm-store/
+
+# IDE & OS
+.idea/
+.vscode/*
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Local preview on Windows
+local/local.env
+local/media/
+local/*.log
+local/*.jar.new
+
+# Local junk / old bundles / DB data (never commit)
+local/_cu-*/
+local/seed-demo.sql
+_leftovers/
+*.bundle
+*.dump
+*.sql.gz
+backups/
+
+# TypeScript build cache
+*.tsbuildinfo

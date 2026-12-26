@@ -1,0 +1,38 @@
+# Caddy trên VPS chỉ phục vụ API (api.suckhoegiacngu-anhhuy.com) và tự xin/gia hạn HTTPS.
+# Website và admin nằm trên Vercel nên không có ở đây.
+# Tên miền lấy từ file .env (API_DOMAIN, ACME_EMAIL).
+{
+	email {$ACME_EMAIL}
+}
+
+(common_headers) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	log {
+		output file /data/logs/access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# API backend
+{$API_DOMAIN} {
+	import common_headers
+	header X-Frame-Options "DENY"
+	# Không công khai actuator ra Internet (chỉ /actuator/health để kiểm tra sống)
+	@actuator {
+		path /actuator/*
+		not path /actuator/health
+	}
+	respond @actuator 404
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy backend:8080
+}

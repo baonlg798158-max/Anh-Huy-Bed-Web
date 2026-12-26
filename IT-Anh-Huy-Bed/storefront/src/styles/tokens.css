@@ -1,0 +1,93 @@
+/* 3-Layer Design Tokens — Ánh Huy Bed (Edena-Inspired Clean Retail × Deep Midnight Navy & Champagne Gold)
+   Tương phản đã kiểm chuẩn WCAG AA/AAA:
+   - Navy #162438 trên Ivory #FAF8F4: 14.3:1 (AAA)
+   - Ink Secondary #4B5665 trên #FFFFFF: 7.4:1 (AAA)
+   - White trên Navy CTA #162438: 15.1:1 (AAA)
+   - White trên Sale/Warm CTA #9E3B20: 6.4:1 (AA)
+   - Sage #2E5A38 trên #E8F1EA: 7.1:1 (AAA) */
+:root {
+  /* Layer 1: Primitives */
+  --raw-navy-950: #0d1726;
+  --raw-navy-900: #162438;
+  --raw-navy-800: #213552;
+  --raw-navy-700: #2e486d;
+  --raw-gold-600: #9a7029;
+  --raw-gold-500: #b88a3c;
+  --raw-gold-300: #dfc088;
+  --raw-gold-100: #f7efe0;
+  --raw-ivory-50: #faf8f4;
+  --raw-ivory-100: #f2ede4;
+  --raw-ivory-200: #e7dfd1;
+  --raw-white: #ffffff;
+  --raw-slate-600: #4b5665;
+  --raw-slate-400: #8a94a3;
+  --raw-border: #e3ddd2;
+  --raw-border-strong: #cfc6b6;
+  --raw-crimson-600: #b93822;
+  --raw-crimson-700: #982b18;
+  --raw-crimson-50: #fdf2ef;
+  --raw-sage-700: #2e5a38;
+  --raw-sage-500: #4d7a56;
+  --raw-sage-100: #e8f1ea;
+
+  /* Layer 2: Semantic Tokens */
+  --bg-page: var(--raw-ivory-50);
+  --bg-surface: var(--raw-white);
+  --bg-surface-muted: var(--raw-ivory-100);
+  --bg-night: var(--raw-navy-900);
+  --bg-night-deep: var(--raw-navy-950);
+  --bg-mist: var(--raw-ivory-200);
+  --bg-mist-soft: var(--raw-ivory-100);
+  --bg-dawn-soft: var(--raw-gold-100);
+  --bg-sprout-soft: var(--raw-sage-100);
+  --bg-sale-soft: var(--raw-crimson-50);
+
+  --text-primary: var(--raw-navy-900);
+  --text-secondary: var(--raw-slate-600);
+  --text-muted: var(--raw-slate-400);
+  --text-on-night: #f8f4ec;
+  --text-on-night-muted: #c8d0dc;
+
+  --brand-primary: var(--raw-navy-900);
+  --brand-primary-hover: var(--raw-navy-800);
+  --brand-gold: var(--raw-gold-500);
+  --brand-gold-deep: var(--raw-gold-600);
+  --brand-gold-light: var(--raw-gold-300);
+  --brand-accent: var(--raw-gold-600);
+  --brand-accent-hover: var(--raw-navy-900);
+  --brand-sale: var(--raw-crimson-600);
+  --brand-cta: var(--raw-navy-900);
+  --brand-cta-hover: var(--raw-navy-800);
+  --brand-cta-warm: var(--raw-crimson-600);
+  --brand-cta-warm-hover: var(--raw-crimson-700);
+  --brand-on-cta: #ffffff;
+  --brand-mist: var(--raw-ivory-200);
+  --brand-sage: var(--raw-sage-700);
+
+  --border-subtle: var(--raw-border);
+  --border-strong: var(--raw-border-strong);
+
+  /* Layer 3: Layout, Radii, Elevation & Motion */
+  --container-max: 2160px;
+  --gutter-x: clamp(1rem, 2.8vw, 3.5rem);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --touch-min: 44px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --transition-fast: 180ms var(--ease-out-expo);
+  --transition-smooth: 340ms var(--ease-out-expo);
+  --transition-slow: 600ms var(--ease-out-expo);
+
+  --shadow-xs: 0 1px 2px rgba(13, 23, 38, 0.04);
+  --shadow-card: 0 1px 3px rgba(13, 23, 38, 0.04), 0 10px 28px -16px rgba(13, 23, 38, 0.12);
+  --shadow-card-hover: 0 4px 12px rgba(13, 23, 38, 0.06), 0 22px 42px -16px rgba(13, 23, 38, 0.2);
+  --shadow-clay: 0 2px 6px rgba(13, 23, 38, 0.05), 0 18px 38px -18px rgba(13, 23, 38, 0.16);
+  --shadow-dropdown: 0 14px 44px -10px rgba(13, 23, 38, 0.22), 0 2px 8px rgba(13, 23, 38, 0.06);
+  --shadow-cta: 0 6px 18px -6px rgba(22, 36, 56, 0.35);
+}

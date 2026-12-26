@@ -1,0 +1,58 @@
+# Caddy cho phương án "1 VPS": API + website + admin trên cùng một máy.
+# Dùng qua docker-compose.vps.yml. Tên miền lấy từ .env (API_DOMAIN, ADMIN_DOMAIN, STOREFRONT_DOMAIN, ACME_EMAIL).
+# Caddy tự xin và gia hạn chứng chỉ HTTPS (Let's Encrypt) cho từng tên miền.
+{
+	email {$ACME_EMAIL}
+}
+
+(common_headers) {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+	log {
+		output file /data/logs/access.log {
+			roll_size 20MiB
+			roll_keep 5
+		}
+	}
+}
+
+# API backend
+{$API_DOMAIN} {
+	import common_headers
+	header X-Frame-Options "DENY"
+	# Không công khai actuator ra Internet (chỉ /actuator/health để kiểm tra sống)
+	@actuator {
+		path /actuator/*
+		not path /actuator/health
+	}
+	respond @actuator 404
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy backend:8080
+}
+
+# Website bán hàng
+{$STOREFRONT_DOMAIN} {
+	import common_headers
+	reverse_proxy storefront:3000
+}
+
+# www -> tên miền chính
+www.{$STOREFRONT_DOMAIN} {
+	redir https://{$STOREFRONT_DOMAIN}{uri} permanent
+}
+
+# Trang quản trị
+{$ADMIN_DOMAIN} {
+	import common_headers
+	request_body {
+		max_size 64MB
+	}
+	reverse_proxy admin:3001
+}

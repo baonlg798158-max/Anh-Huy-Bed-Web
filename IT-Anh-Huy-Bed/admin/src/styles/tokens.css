@@ -1,0 +1,25 @@
+/* 3-Layer Design Tokens — Admin OMS/ERP (High contrast, dense operational UI) */
+:root {
+  --raw-bg: #f4f6f8;
+  --raw-surface: #ffffff;
+  --raw-sidebar: #0f1c26;
+  --raw-sidebar-text: #dce6ee;
+  --raw-ink: #111827;
+  --raw-muted: #4b5563;
+  --raw-border: #d9e0e7;
+  --raw-primary: #145374;
+  --raw-primary-hover: #0e3e58;
+  --raw-danger: #b91c1c;
+
+  --bg-page: var(--raw-bg);
+  --bg-surface: var(--raw-surface);
+  --bg-sidebar: var(--raw-sidebar);
+  --text-sidebar: var(--raw-sidebar-text);
+  --text-primary: var(--raw-ink);
+  --text-secondary: var(--raw-muted);
+  --border-subtle: var(--raw-border);
+  --border: var(--raw-border);
+  --brand-primary: var(--raw-primary);
+  --brand-primary-hover: var(--raw-primary-hover);
+  --status-danger: var(--raw-danger);
+}
