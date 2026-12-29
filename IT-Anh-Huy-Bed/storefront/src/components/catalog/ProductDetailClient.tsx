@@ -369,7 +369,7 @@ export function ProductDetailClient({
           transition={{ duration: 0.62, ease: SHOWROOM_EASE }}
           className="lg:col-span-6"
         >
-          <div className="sticky top-[126px]">
+          <div className="sticky top-[144px]">
             <div className="group relative aspect-square overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white shadow-[var(--shadow-card)]">
               {gallery.length > 1 ? (
                 <>

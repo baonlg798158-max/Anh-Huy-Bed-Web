@@ -589,7 +589,7 @@ export function ProductCatalogClient({
           transition={{ duration: 0.48, delay: 0.14, ease: SHOWROOM_EASE }}
           className="hidden lg:col-span-3 lg:block"
         >
-          <div className="sticky top-[126px] rounded-xl border border-[var(--border-subtle)] bg-white p-5 shadow-[var(--shadow-xs)]">
+          <div className="sticky top-[144px] rounded-xl border border-[var(--border-subtle)] bg-white p-5 shadow-[var(--shadow-xs)]">
             <div className="mb-4 flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
               <span className="inline-flex items-center gap-2 text-sm font-bold text-[var(--brand-primary)]">
                 <SlidersHorizontal className="h-4 w-4 text-[var(--brand-gold-deep)]" aria-hidden="true" />

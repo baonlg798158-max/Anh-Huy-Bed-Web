@@ -170,7 +170,7 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
         initial={{ opacity: 0, y: -14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, ease: SHOWROOM_EASE }}
-        className="bg-[var(--bg-night-deep)] text-[11.5px] text-[var(--text-on-night-muted)]"
+        className="hd-strip bg-[var(--brand-red)] text-[11.5px] text-[var(--text-on-night-muted)] [--text-on-night:#fff3e6] [--text-on-night-muted:#f5d9c6] [--brand-gold-light:#f8d98f]"
       >
         <div className="mx-auto flex h-9 max-w-[var(--container-max)] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10 2xl:px-14">
           <span className="group inline-flex min-w-0 items-center gap-1.5 truncate font-medium text-[var(--text-on-night)]">
@@ -251,14 +251,14 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
 
       {/* 2. Sticky 2-Tier Edena Retail Header */}
       <header
-        className={`sticky top-0 z-40 border-b bg-white transition-shadow duration-200 ${
+        className={`hd-warm sticky top-0 z-40 border-b bg-[var(--hd-bg)] transition-shadow duration-200 ${
           scrolled
-            ? "border-[var(--border-subtle)] shadow-[0_6px_20px_-14px_rgba(13,23,38,0.16)]"
+            ? "border-[var(--border-subtle)] shadow-[0_8px_22px_-14px_rgba(110,35,16,0.35)]"
             : "border-[var(--border-subtle)]"
         }`}
       >
         {/* Row 1: Brand + Full Search + Utility Actions */}
-        <div className="mx-auto flex h-[66px] max-w-[var(--container-max)] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10 2xl:px-14">
+        <div className="mx-auto flex h-[72px] sm:h-[84px] max-w-[var(--container-max)] items-center justify-between gap-4 px-4 sm:px-6 lg:gap-8 lg:px-10 2xl:px-14">
           {/* Mobile Menu Trigger */}
           <button
             type="button"
@@ -272,18 +272,18 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
           {/* Brand Logo (Emblem spring pop + Wordmark slide) */}
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5 rounded-lg py-0.5 focus-visible:outline-none"
+            className="group flex min-w-0 shrink items-center gap-2.5 sm:gap-3.5 rounded-lg py-0.5 focus-visible:outline-none"
           >
             <motion.img
               src="/logo-badge.png"
               alt="Logo Ánh Huy Bed"
-              width={42}
-              height={42}
+              width={64}
+              height={64}
               initial={{ opacity: 0, scale: 0.72, rotate: -14 }}
               animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 360, damping: 24, delay: 0.06 }}
               whileHover={{ scale: 1.08, rotate: 4 }}
-              className="h-10 w-10 rounded-full object-contain"
+              className="h-11 w-11 sm:h-16 sm:w-16 rounded-2xl object-cover shadow-[0_8px_18px_-8px_rgba(110,35,16,0.6)] ring-1 ring-[var(--brand-red)]/30"
             />
             <motion.div
               initial={{ opacity: 0, x: -12 }}
@@ -291,10 +291,10 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
               transition={{ duration: 0.4, delay: 0.12, ease: SHOWROOM_EASE }}
               className="whitespace-nowrap leading-none"
             >
-              <span className="font-editorial block text-[19px] font-bold tracking-[-0.02em] text-[var(--brand-primary)] transition-colors group-hover:text-[var(--brand-gold-deep)]">
+              <span className="font-editorial block text-[20px] sm:text-[26px] font-bold tracking-[-0.02em] text-[var(--brand-primary)] transition-colors group-hover:text-[var(--brand-gold-deep)]">
                 Ánh Huy
               </span>
-              <span className="mt-1 block text-[9.5px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-gold-deep)]">
+              <span className="mt-1.5 hidden sm:block text-[10.5px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-gold-deep)]">
                 Chăn · Ga · Gối · Nệm
               </span>
             </motion.div>
@@ -372,7 +372,7 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
         </div>
 
         {/* Row 2: Dedicated Single-Line Category Navigation Bar (Staggered rise + Magnetic hover indicator) */}
-        <div className="relative hidden bg-white lg:block">
+        <div className="relative hidden bg-[var(--hd-bg-soft)] lg:block">
           <motion.span
             aria-hidden="true"
             initial={{ scaleX: 0 }}
@@ -651,7 +651,7 @@ export function SiteHeader({ categories, phone }: SiteHeaderProps) {
               transition={{ duration: 0.34, ease: SHOWROOM_EASE }}
               className="relative z-10 flex h-full w-[86vw] max-w-sm flex-col bg-white shadow-2xl"
             >
-            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-night)] px-4 py-3.5 text-white">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--brand-red)] px-4 py-3.5 text-white">
               <div className="flex items-center gap-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

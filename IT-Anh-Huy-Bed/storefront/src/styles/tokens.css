@@ -66,6 +66,14 @@
 
   --border-subtle: var(--raw-border);
   --border-strong: var(--raw-border-strong);
+  --border-accent: var(--raw-gold-500);
+
+  /* Màu theo logo Ánh Huy: đỏ gạch + kem + vàng; header be đỏ, chân trang hoàng hôn */
+  --brand-red: #8f3115;
+  --brand-red-deep: #6e2310;
+  --hd-bg: #f9e3d6;
+  --hd-bg-soft: #fdf1e9;
+  --hd-ink: #4a1a0c;
 
   /* Layer 3: Layout, Radii, Elevation & Motion */
   --container-max: 2160px;
