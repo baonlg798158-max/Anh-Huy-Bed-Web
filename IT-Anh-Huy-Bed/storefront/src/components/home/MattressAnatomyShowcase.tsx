@@ -32,10 +32,10 @@ const LAYERS: SleepLayer[] = [
     tag: "Chạm mát tức thì",
     desc: "Dệt từ sợi gỗ khuynh diệp tự nhiên, điều hòa nhiệt độ bề mặt, thấm hút ẩm nhanh và dịu nhẹ với làn da nhạy cảm.",
     href: "/san-pham?q=Tencel",
-    surface: "linear-gradient(135deg, #FAF8F4 0%, #EFE8DC 100%)",
-    edge: "#D8CEBC",
+    surface: "linear-gradient(135deg, #FFFDF8 0%, #F6E6CF 100%)",
+    edge: "#D9B98C",
     accent: "#B88A3C",
-    spreadY: -54,
+    spreadY: -92,
   },
   {
     id: "quilting",
@@ -44,10 +44,10 @@ const LAYERS: SleepLayer[] = [
     tag: "Kháng khuẩn 4 mùa",
     desc: "Sợi bông siêu mịn đàn hồi nhẹ, giữ form phẳng phiu, tạo độ êm bồng bềnh chuẩn khách sạn 5 sao.",
     href: "/san-pham?q=Topper",
-    surface: "linear-gradient(135deg, #F5EFE4 0%, #E7DCC8 100%)",
-    edge: "#C9B99D",
+    surface: "linear-gradient(135deg, #F8D487 0%, #E2A545 100%)",
+    edge: "#B9791F",
     accent: "#9A7029",
-    spreadY: -18,
+    spreadY: -30,
   },
   {
     id: "foam",
@@ -56,10 +56,10 @@ const LAYERS: SleepLayer[] = [
     tag: "Ôm trọn cột sống",
     desc: "Tự thích ứng theo đường cong vai – lưng – hông, giảm điểm tì nén giúp cơ thể thả lỏng sâu suốt đêm.",
     href: "/san-pham?q=Nệm",
-    surface: "linear-gradient(135deg, #243A59 0%, #162438 100%)",
-    edge: "#0E1A2B",
-    accent: "#DFC088",
-    spreadY: 18,
+    surface: "linear-gradient(135deg, #D2664A 0%, #A63A1C 100%)",
+    edge: "#6E2310",
+    accent: "#FFD98F",
+    spreadY: 30,
   },
   {
     id: "spring",
@@ -68,10 +68,11 @@ const LAYERS: SleepLayer[] = [
     tag: "Cách ly chuyển động",
     desc: "Hàng trăm cuộn lò xo thép bọc túi vải riêng biệt, triệt tiêu rung động khi người nằm cạnh xoay mình.",
     href: "/san-pham?category=nem",
-    surface: "linear-gradient(135deg, #162438 0%, #0D1726 100%)",
-    edge: "#08101C",
-    accent: "#C89B49",
-    spreadY: 54,
+    surface:
+      "radial-gradient(circle, rgba(255,217,143,0.28) 0 2.5px, transparent 3.5px) 0 0 / 16px 16px, linear-gradient(135deg, #7A2511 0%, #3B1008 100%)",
+    edge: "#1F0804",
+    accent: "#FFD98F",
+    spreadY: 92,
   },
 ];
 
@@ -116,12 +117,12 @@ export function MattressAnatomyShowcase() {
     <section
       ref={sectionRef}
       aria-label="Cấu tạo đa tầng giấc ngủ chuẩn Ánh Huy"
-      className="mt-14 overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-white shadow-[var(--shadow-xs)]"
+      className="mt-14 overflow-hidden rounded-2xl border border-[var(--brand-red)]/15 bg-gradient-to-br from-white via-[#FFF8F1] to-[#FCE8DA] shadow-[0_24px_60px_-30px_rgba(143,49,21,0.45)]"
     >
       <div className="grid items-center gap-8 p-6 sm:p-9 lg:grid-cols-12 lg:gap-10">
         {/* Left: Exploded 3D Isometric Layers driven by GSAP ScrollTrigger */}
         <div className="lg:col-span-6">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-gold-deep)]">
+          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brand-red)]">
             <Layers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Cấu trúc giấc ngủ 4 tầng</span>
           </div>
@@ -133,8 +134,8 @@ export function MattressAnatomyShowcase() {
           </p>
 
           {/* 3D Isometric Stack Stage */}
-          <div className="relative mt-6 flex h-[300px] items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-gradient-to-b from-[#FAF8F4] to-[#F1EAE0] sm:h-[340px]">
-            <div className="relative flex h-44 w-64 items-center justify-center sm:w-72">
+          <div className="relative mt-6 flex h-[400px] items-center justify-center overflow-hidden rounded-2xl border border-[var(--brand-red)]/20 bg-[radial-gradient(ellipse_at_50%_35%,#FFF4E8_0%,#F9D9C3_55%,#F0B79B_100%)] shadow-[inset_0_0_60px_rgba(143,49,21,0.12)] sm:h-[460px]">
+            <div className="relative flex h-56 w-72 items-center justify-center sm:w-[360px]">
               {LAYERS.map((layer, idx) => {
                 const isActive = idx === activeIdx;
                 const isDark = idx >= 2;
@@ -148,7 +149,7 @@ export function MattressAnatomyShowcase() {
                       zIndex: LAYERS.length - idx,
                     }}
                     aria-pressed={isActive}
-                    className="sleep-layer-slab group absolute inset-x-0 mx-auto w-[235px] cursor-pointer text-left focus-visible:outline-none sm:w-[270px]"
+                    className="sleep-layer-slab group absolute inset-x-0 mx-auto w-[270px] cursor-pointer text-left focus-visible:outline-none sm:w-[330px]"
                   >
                     <div
                       style={{
@@ -156,23 +157,23 @@ export function MattressAnatomyShowcase() {
                         borderBottomColor: layer.edge,
                         transform: "perspective(900px) rotateX(54deg) rotateZ(-26deg)",
                       }}
-                      className={`relative h-[132px] w-full rounded-xl border-b-[10px] transition-all duration-300 ${
+                      className={`relative h-[150px] w-full rounded-xl border-b-[12px] sm:h-[172px] transition-all duration-300 ${
                         isActive
-                          ? "ring-2 ring-[#C89B49] shadow-[0_22px_36px_-14px_rgba(13,23,38,0.34)]"
-                          : "border border-black/10 opacity-92 shadow-[0_14px_24px_-12px_rgba(13,23,38,0.22)] hover:opacity-100"
+                          ? "ring-[3px] ring-[#FFC24A] shadow-[0_26px_44px_-12px_rgba(110,35,16,0.55)]"
+                          : "border border-white/30 shadow-[0_16px_28px_-12px_rgba(110,35,16,0.45)] hover:brightness-105"
                       }`}
                     >
                       <div className="flex h-full flex-col justify-between p-4">
                         <span
-                          className={`text-[10px] font-bold uppercase tracking-[0.2em] ${
-                            isDark ? "text-[#E6CA93]" : "text-[#9A7029]"
+                          className={`text-[11px] font-bold uppercase tracking-[0.2em] ${
+                            isDark ? "text-[#FFD98F]" : "text-[#8F3115]"
                           }`}
                         >
                           Tầng {layer.step}
                         </span>
                         <span
-                          className={`text-xs font-semibold leading-tight ${
-                            isDark ? "text-white" : "text-[#162438]"
+                          className={`text-[13px] font-bold leading-tight sm:text-sm ${
+                            isDark ? "text-white" : "text-[#4A1A0C]"
                           }`}
                         >
                           {layer.name}
@@ -206,7 +207,7 @@ export function MattressAnatomyShowcase() {
                 onMouseEnter={() => setActiveIdx(idx)}
                 className={`w-full rounded-xl border p-4 text-left transition-colors duration-200 ${
                   isActive
-                    ? "border-[var(--brand-primary)] bg-[var(--bg-page)] shadow-xs"
+                    ? "border-[var(--brand-red)] bg-white shadow-[0_14px_30px_-18px_rgba(143,49,21,0.55)] ring-1 ring-[var(--brand-red)]/25"
                     : "border-[var(--border-subtle)] bg-white hover:border-[var(--border-strong)]"
                 }`}
               >
@@ -215,8 +216,8 @@ export function MattressAnatomyShowcase() {
                     <span
                       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold transition-colors ${
                         isActive
-                          ? "bg-[var(--brand-primary)] text-[#E6CA93]"
-                          : "bg-[var(--bg-dawn-soft)] text-[var(--brand-gold-deep)]"
+                          ? "bg-[var(--brand-red)] text-[#FFE3B0]"
+                          : "bg-[#FCE8DA] text-[var(--brand-red)]"
                       }`}
                     >
                       {layer.step}

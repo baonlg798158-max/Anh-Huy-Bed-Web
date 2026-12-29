@@ -766,7 +766,7 @@ export function CartCheckoutClient() {
           transition={{ duration: 0.52, delay: 0.12, ease: SHOWROOM_EASE }}
           className="lg:col-span-5"
         >
-          <div className="sticky top-[126px] rounded-xl border border-[var(--border-subtle)] bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
+          <div className="sticky top-[144px] rounded-xl border border-[var(--border-subtle)] bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
             <h2 className="text-base font-semibold text-[var(--brand-primary)]">
               Tóm tắt đơn hàng
             </h2>

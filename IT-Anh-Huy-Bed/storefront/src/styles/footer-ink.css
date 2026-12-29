@@ -1,0 +1,69 @@
+/* ---- Chân trang hoàng hôn: mặt trời đỏ rực lặn giữa núi, hai bên tối dần ---- */
+.site-footer {
+  --ink: #fff1e3;
+  --ink-soft: #f3d3bf;
+  --ink-title: #ffd98f;
+  position: relative; isolation: isolate; overflow: hidden; overflow-wrap: break-word;
+  background: linear-gradient(180deg, #3b1008 0%, #4a160b 100%); color: var(--ink);
+  font-size: clamp(.9rem, .55vw + .75rem, 1.02rem);
+}
+.site-footer .footer-inner { position: relative; z-index: 2; width: 100%; max-width: var(--container-max, 1240px); margin: 0 auto;
+  padding: clamp(2.25rem, 5vh, 3.75rem) clamp(1.25rem, 4vw, 3rem) clamp(1.25rem, 3vh, 2rem); }
+.site-footer .footer-grid { display: grid; align-items: start; gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: minmax(240px, 1.5fr) minmax(150px, 1fr) minmax(200px, 1.2fr) minmax(150px, .9fr); }
+.site-footer .col-title { margin: 0 0 1.1rem; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-title); }
+.site-footer .link-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; color: var(--ink-soft); font-size: .92em; }
+.site-footer .link-list a { display: inline-flex; align-items: center; gap: .4rem; min-height: 28px; text-decoration: none; color: inherit; transition: color .2s ease, transform .2s ease; }
+.site-footer .link-list a:hover { color: #fff; transform: translateX(2px); }
+.site-footer .brand-blurb { margin-top: 1.1rem; max-width: 36ch; line-height: 1.62; color: var(--ink-soft); font-size: .92em; }
+.site-footer .contact-list { list-style: none; margin: 1.1rem 0 0; padding: 0; display: flex; flex-direction: column; gap: .7rem; color: var(--ink-soft); font-size: .92em; }
+.site-footer .contact-list li { display: flex; align-items: flex-start; gap: .7rem; }
+.site-footer .contact-list svg { color: var(--ink-title); flex: none; margin-top: .2rem; }
+.site-footer .contact-list a { color: #fff; font-weight: 700; text-decoration: none; }
+.site-footer .contact-list a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Khung tranh: tỉ lệ cố định để mặt trời luôn nằm dưới khối chữ, tranh mờ dần vào nền ở trên */
+.site-footer .footer-media { position: relative; z-index: 1; width: 100%; margin-top: -3rem; aspect-ratio: 1600 / 560; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 24%); mask-image: linear-gradient(to bottom, transparent 0, #000 24%); }
+.site-footer .ink-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.site-footer .footer-bottom { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; gap: .2rem;
+  padding: 1rem 1.25rem 1.15rem; background: #2a0b06; color: var(--ink-soft); font-size: .85em; }
+
+/* Tranh chuyển động nhẹ */
+.ink-mist { animation: ink-mist 26s ease-in-out infinite alternate; }
+@keyframes ink-mist { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+.ink-ripple { animation: ink-ripple 6s ease-in-out infinite alternate; }
+@keyframes ink-ripple { from { transform: translateX(-12px); opacity: .6; } to { transform: translateX(12px); opacity: 1; } }
+.ink-sun { animation: ink-sun 7s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+@keyframes ink-sun { from { transform: scale(.96); opacity: .85; } to { transform: scale(1.05); opacity: 1; } }
+.ink-window { animation: ink-window 5s ease-in-out infinite alternate; }
+@keyframes ink-window { from { opacity: .75; } to { opacity: 1; } }
+.ink-birds { animation: ink-birds 24s linear infinite; }
+@keyframes ink-birds { from { transform: translate(-140px, 590px); } to { transform: translate(1700px, 500px); } }
+.ink-wing { animation: ink-wing 1.4s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+.ink-wing-2 { animation-delay: .5s; }
+@keyframes ink-wing { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
+
+@media (max-width: 1000px) {
+  .site-footer .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .f-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-footer .footer-media { aspect-ratio: auto; height: 15rem; margin-top: -1rem; }
+}
+
+/* ---- Header be đỏ (hợp logo đỏ gạch) ---- */
+.hd-warm {
+  --brand-primary: var(--brand-red-deep);
+  --brand-primary-hover: var(--brand-red);
+  --brand-gold-deep: var(--brand-red);
+  --text-primary: var(--hd-ink);
+  --text-secondary: #7a3a26;
+  --text-muted: #8a5a48;
+  --brand-cta: var(--brand-red);
+  --brand-cta-hover: var(--brand-red-deep);
+  --brand-on-cta: #fff8ef;
+  --border-subtle: rgba(143, 49, 21, 0.2);
+  --bg-page: #fff6ee;
+}

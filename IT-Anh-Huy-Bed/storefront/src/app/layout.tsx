@@ -14,6 +14,7 @@ import { MotionProvider } from "@/components/ui/MotionProvider";
 import { getCategories } from "@/lib/api-client";
 import { loadStoreInfo } from "@/lib/store-info";
 import "@/styles/globals.css";
+import "@/styles/footer-ink.css";
 
 const beVietnamPro = localFont({
   src: [
